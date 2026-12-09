@@ -37,7 +37,7 @@ const heroSlides = [
 function HeroArtwork({ slide }) {
   const current = heroSlides[slide] || heroSlides[0];
   return <div className="hero-artwork">
-    <div className="hero-photo" style={{ backgroundImage: 'url(' + current.image + ')' }} aria-hidden="true" />
+    <div className={`hero-photo ${slide === 0 ? "location-slide" : "product-slide"}`} style={{ backgroundImage: 'url(' + current.image + ')' }} aria-hidden="true" />
     <div className="hero-shade" />
     <div className="hero-copy">
       <span className="hero-kicker">{current.kicker}</span>
