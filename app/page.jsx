@@ -13,6 +13,18 @@ const collections = [
   { title: "Bolsas Exclusivas", subtitle: "Peças cheias de personalidade", theme: "gold", icon: "❋", category: "Bolsas" }
 ];
 
+function BrandLogo() {
+  return <svg className="brand-logo" viewBox="0 0 120 120" role="img" aria-label="Arte com Pedraria JR por Joelma Reis">
+    <defs><path id="brand-arc" d="M 15,61 A 45,45 0 0,1 105,61"/></defs>
+    <circle cx="60" cy="60" r="58" fill="#b32620" stroke="#f2d36c" strokeWidth="1.5"/>
+    <text fill="#ffe7a0" fontSize="10" letterSpacing="1.4"><textPath href="#brand-arc" startOffset="50%" textAnchor="middle">ARTE COM PEDRARIA</textPath></text>
+    <text x="60" y="69" textAnchor="middle" fill="#ffe27b" fontFamily="cursive" fontSize="48" fontStyle="italic">JR</text>
+    <path d="M22 73 Q60 112 98 73" fill="none" stroke="#f4d36e" strokeWidth="1.5"/>
+    {[[29,79,"#9bc58b"],[38,89,"#f6c85e"],[50,96,"#f29b86"],[63,99,"#9bc58b"],[76,95,"#f6c85e"],[88,86,"#f29b86"],[96,77,"#9bc58b"]].map(([x,y,color],i)=><circle key={i} cx={x} cy={y} r="4" fill={color}/>)}
+    <text x="60" y="113" textAnchor="middle" fill="#25120f" fontFamily="cursive" fontSize="7" fontStyle="italic">por Joelma Reis</text>
+  </svg>;
+}
+
 function HeroArtwork() {
   return <div className="hero-artwork">
     <div className="hero-photo" aria-hidden="true" />
@@ -28,7 +40,7 @@ function HeroArtwork() {
       <b><span>♡</span> PERSONALIZAÇÃO COM CARINHO</b>
       <b><span>☼</span> COR E ESTILO PARA SEU DIA</b>
     </div>
-    <span className="hero-credit">Praia de Porto de Galinhas · Foto: Bruno Muniz / Unsplash</span>
+    <span className="hero-credit">Porto da Barra · Salvador, Bahia</span>
   </div>;
 }
 
@@ -64,7 +76,7 @@ export default function Home() {
   return <main className="storefront">
     <header className="store-header">
       <div className="header-main">
-        <a className="store-brand" href="#inicio"><span className="brand-seal"><small>ARTE COM PEDRARIA</small><strong>JR</strong><i>feito à mão</i></span><span className="brand-wordmark"><b>Arte com Pedraria</b><small>Bolsas • Pedrarias • Personalização</small></span></a>
+        <a className="store-brand" href="#inicio"><BrandLogo/><span className="brand-wordmark"><b>Arte com Pedraria</b><small>Bolsas • Pedrarias • Personalização</small></span></a>
         <label className="store-search"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Buscar produtos..."/><Search size={25}/></label>
         <div className="header-actions"><a href="#contato"><UserRound/><span>Minha Conta</span></a><a href="#catalogo"><ShoppingBag/><span>Catálogo</span></a></div>
       </div>
