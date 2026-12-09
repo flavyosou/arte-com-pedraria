@@ -14,10 +14,20 @@ const collections = [
 
 function HeroArtwork() {
   return <div className="hero-artwork">
-    <div className="hero-leaves">❧</div>
-    <div className="hero-product"><div className="bag-handle"/><div className="bag-body"><span>✦ ✧ ✦</span></div><div className="bag-pocket"/></div>
-    <div className="hero-copy"><span className="hero-kicker">FEITA PARA A SUA ROTINA</span><h1>Bolsas com<br/><em>personalidade</em></h1><p>Cor, praticidade e carinho em cada detalhe.</p><span className="hero-brush">Leve a sua arte com você! ♥</span></div>
-    <div className="hero-features"><b>✧ IDEAL PARA O DIA A DIA</b><b>◇ ACABAMENTO ESPECIAL</b><b>♡ FEITO COM CARINHO</b></div>
+    <div className="hero-photo" aria-hidden="true" />
+    <div className="hero-shade" />
+    <div className="hero-copy">
+      <span className="hero-kicker">ARTE, COR E LEVEZA EM CADA DETALHE</span>
+      <h1>Seu verão,<br/><em>seu estilo.</em></h1>
+      <p>Bolsas artesanais feitas para acompanhar você da praia à cidade.</p>
+      <a className="hero-cta" href="#catalogo">Descubra a coleção <ArrowRight size={17}/></a>
+    </div>
+    <div className="hero-features">
+      <b><span>✧</span> PEÇAS FEITAS À MÃO</b>
+      <b><span>♡</span> PERSONALIZAÇÃO COM CARINHO</b>
+      <b><span>☼</span> COR E ESTILO PARA SEU DIA</b>
+    </div>
+    <span className="hero-credit">Praia de Porto de Galinhas · Foto: Bruno Muniz / Unsplash</span>
   </div>;
 }
 
