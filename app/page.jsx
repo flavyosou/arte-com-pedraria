@@ -77,11 +77,11 @@ export default function Home() {
       <div className="products-heading"><h2><ShoppingBag/> Destaques da Loja</h2><a href="#catalogo" onClick={()=>setCategory("Todos")}>Ver todos os produtos <ArrowRight size={16}/></a></div>
       <div className="category-pills">{categories.map(c=><button key={c} className={category===c?"active":""} onClick={()=>setCategory(c)}>{c}</button>)}</div>
       <div className="store-product-grid">{visibleProducts.map(p=><article className="store-product" key={p.id}>
-        <div className={`store-product-photo ${p.color}`}><span className="photo-placeholder">JR</span><span className="product-label">{p.tag}</span><button aria-label="Favoritar"><Heart/></button></div>
+        <div className={`store-product-photo ${p.color}`}><span className="photo-placeholder"><small>ARTE COM PEDRARIA</small><strong>{p.name}</strong><em>Foto do produto</em></span><span className="product-label">{p.tag}</span><button aria-label="Favoritar"><Heart/></button></div>
         <div className="store-product-info"><small>{p.category}</small><h3>{p.name}</h3><p>{p.description}</p><div className="store-product-bottom"><strong>{formatPrice(p.price)}</strong><a href={whatsappLink(p)} target="_blank" rel="noreferrer">Comprar</a></div><a className="ask-product" href={whatsappLink(p,"duvida")} target="_blank" rel="noreferrer">Tirar dúvidas</a></div>
       </article>)}</div>
       {visibleProducts.length===0&&<p className="empty-products">Nenhum produto encontrado. Tente outra busca.</p>}
-      <p className="catalog-note">Os itens e valores exibidos são demonstrativos e serão substituídos pelo catálogo real da loja.</p>
+      <p className="catalog-note">Fotos originais e valores serão inseridos na próxima etapa do catálogo.</p>
     </section>
 
     <footer className="store-footer" id="contato"><div className="footer-logo">JR · Arte com Pedraria</div><p>Bolsas, pedrarias e personalização feitas com carinho.</p><a href="https://www.instagram.com/artecompedraria/" target="_blank" rel="noreferrer">Instagram</a><small>© {new Date().getFullYear()} Arte com Pedraria</small></footer>
