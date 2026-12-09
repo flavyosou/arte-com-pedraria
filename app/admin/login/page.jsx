@@ -12,8 +12,8 @@ export default function AdminLogin() {
   async function submit(e) {
     e.preventDefault(); setError(""); setLoading(true);
     if (!supabase) { setError("A conexão com o Supabase não está configurada."); setLoading(false); return; }
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) { setError("E-mail ou senha inválidos. Confira o acesso cadastrado no Supabase."); setLoading(false); return; }
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    if (error) { setError(`Falha no login: ${error.message}`); setLoading(false); return; }
     router.replace("/admin"); router.refresh();
   }
   return <main className="admin-page"><form className="admin-card" onSubmit={submit}>
