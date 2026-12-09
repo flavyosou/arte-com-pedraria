@@ -61,6 +61,20 @@ export default function Home() {
   const [slide, setSlide] = useState(0);
 
   useEffect(() => {
+    heroSlides.forEach(({ image }) => {
+      const preload = new window.Image();
+      preload.src = image;
+    });
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setSlide((current) => (current + 1) % heroSlides.length);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
     if (!supabase) return;
     let active = true;
     supabase.from("products").select("id,name,description,price,image_url,is_active,is_featured,sort_order,categories(name)").eq("is_active", true).order("sort_order", { ascending: true }).then(({ data, error }) => {
