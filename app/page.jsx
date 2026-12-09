@@ -29,6 +29,7 @@ const heroSlides = [
   { image: "https://commons.wikimedia.org/wiki/Special:FilePath/Porto%20da%20Barra.jpg?width=2400", kicker: "ARTE, COR E LEVEZA EM CADA DETALHE", title: <>Seu verão,<br/><em>seu estilo.</em></>, description: "Bolsas artesanais feitas para acompanhar você da praia à cidade.", credit: "Porto da Barra · Salvador, Bahia" },
   { image: "/images/pink-poa.webp", kicker: "COLEÇÃO PINK POÁ", title: <>Delicadeza<br/><em>em cada ponto.</em></>, description: "Conjuntos artesanais com charme e cuidado em cada detalhe.", credit: "Coleção Pink Poá · Arte com Pedraria" },
   { image: "/images/pink-poa-modelo.webp", kicker: "FEITO À MÃO PARA VOCÊ", title: <>Seu estilo,<br/><em>sua bolsa.</em></>, description: "Peças exclusivas para acompanhar seus melhores momentos.", credit: "Peças artesanais · JR" },
+  { image: "/images/pink-poa-detalhe.webp", kicker: "CUIDADO EM CADA DETALHE", title: <>Detalhes que<br/><em>encantam.</em></>, description: "Acabamento artesanal e combinações feitas com carinho.", credit: "Detalhes da coleção Pink Poá" },
   { image: "/images/necessaire-red.webp", kicker: "COR E PERSONALIDADE", title: <>Organize com<br/><em>beleza.</em></>, description: "Nécessaires práticas, coloridas e feitas com carinho.", credit: "Nécessaires · Arte com Pedraria" },
   { image: "/images/necessaire-tropical.webp", kicker: "INSPIRAÇÃO TROPICAL", title: <>Leve a cor<br/><em>com você.</em></>, description: "Estampas alegres e peças artesanais para todos os dias.", credit: "Coleção Tropical · JR" }
 ];
