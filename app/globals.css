@@ -28,3 +28,38 @@
 .store-product-bottom{gap:8px;flex-wrap:wrap}
 .store-product-bottom strong{font-size:16px}
 .store-product-bottom a{white-space:nowrap}
+
+/* Painel administrativo */
+.admin-page{min-height:100vh;background:#fff6f2;display:grid;place-items:center;padding:24px;font-family:'DM Sans',sans-serif}
+.admin-card{width:min(100%,440px);background:#fff;padding:34px;border:1px solid #f0ded8;border-radius:18px;box-shadow:0 12px 40px #5b142014;display:flex;flex-direction:column;gap:14px}
+.admin-mark{width:58px;height:58px;border:2px solid #d8ad4b;border-radius:50%;display:grid;place-items:center;color:#92001c;font:italic 34px 'Allura'}
+.admin-card h1{margin:0;color:#85001b;font:600 28px 'Playfair Display'}
+.admin-card p{color:#756c68;line-height:1.5;margin:0}
+.admin-card .eyebrow{color:#a00022;font-size:11px;letter-spacing:.15em;font-weight:700}
+.admin-field,.admin-form>label,.admin-form-row label{display:flex;flex-direction:column;gap:7px;color:#5b4544;font-size:13px;font-weight:600}
+.admin-field input,.admin-form input:not([type=checkbox]),.admin-form textarea,.admin-form select{width:100%;border:1px solid #e5d4d0;border-radius:8px;padding:12px;background:white;color:#302727}
+.admin-submit{border:0;border-radius:8px;background:#97001e;color:white;padding:13px 18px;font-weight:700;cursor:pointer}
+.admin-submit:disabled{opacity:.65}
+.admin-error{color:#b00020!important;font-size:13px}
+.admin-dashboard{max-width:1050px;margin:0 auto;padding:34px 22px 70px;font-family:'DM Sans',sans-serif;color:#302727}
+.admin-dashboard>header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eadbd7;padding-bottom:22px;margin-bottom:22px}
+.admin-dashboard h1{margin:8px 0 4px;color:#85001b;font:600 32px 'Playfair Display'}
+.admin-dashboard header p{margin:0;color:#756c68}
+.admin-head-actions{display:flex;gap:12px;align-items:center}
+.admin-head-actions a,.admin-head-actions button,.admin-form-actions button:not(.admin-submit),.admin-products article>button{border:1px solid #e4d3cf;background:#fff;border-radius:7px;padding:10px 14px;cursor:pointer}
+.admin-message{background:#f0f8ef;color:#176235;padding:12px;border-radius:8px}
+.admin-form{background:#fff;border:1px solid #eddfdb;border-radius:14px;padding:24px;display:grid;gap:16px;box-shadow:0 5px 20px #41100d08}
+.admin-form h2,.admin-products h2{margin:0;color:#85001b;font:600 23px 'Playfair Display'}
+.admin-form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.admin-checks,.admin-form-actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.admin-checks label{display:flex;gap:8px;align-items:center;font-size:13px}
+.admin-products{margin-top:30px}
+.admin-products h2{margin-bottom:14px}
+.admin-products article{display:flex;align-items:center;gap:14px;padding:12px;background:#fff;border:1px solid #eddfdb;border-radius:10px;margin-bottom:9px}
+.admin-product-thumb{width:56px;height:56px;border-radius:8px;background:#f8e5eb;display:grid;place-items:center;color:#97001e;font-weight:700;overflow:hidden}
+.admin-product-thumb img{width:100%;height:100%;object-fit:cover}
+.admin-product-details{display:flex;flex-direction:column;gap:5px;flex:1}
+.admin-product-details small,.admin-current-image{font-size:12px;color:#756c68}
+.admin-products article>button{font-size:12px}
+.admin-products article>.admin-delete{color:#b00020}
+@media(max-width:600px){.admin-dashboard>header{align-items:flex-start;gap:15px;flex-direction:column}.admin-form-row{grid-template-columns:1fr}.admin-products article{gap:8px}.admin-products article>button{padding:8px;font-size:11px}}
