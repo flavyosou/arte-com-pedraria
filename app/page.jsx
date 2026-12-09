@@ -114,7 +114,7 @@ export default function Home() {
         <div className="store-product-info"><small>{p.category}</small><h3>{p.name}</h3><p>{p.description}</p><div className="store-product-bottom"><strong>{formatPrice(p.price)}</strong><a href={whatsappLink(p)} target="_blank" rel="noreferrer">Comprar</a></div><a className="ask-product" href={whatsappLink(p,"duvida")} target="_blank" rel="noreferrer">Tirar dúvidas</a></div>
       </article>)}</div>
       {visibleProducts.length===0&&<p className="empty-products">Nenhum produto encontrado. Tente outra busca.</p>}
-      <p className="catalog-note">Fotos originais e valores serão inseridos na próxima etapa do catálogo.</p>
+      <p className="catalog-note">Peças artesanais exclusivas. Consulte disponibilidade e valores pelo WhatsApp.</p>
     </section>
 
     <footer className="store-footer" id="contato"><div className="footer-logo">JR · Arte com Pedraria</div><p>Bolsas, pedrarias e personalização feitas com carinho.</p><a href="https://www.instagram.com/artecompedraria/" target="_blank" rel="noreferrer">Instagram</a><small>© {new Date().getFullYear()} Arte com Pedraria</small></footer>
