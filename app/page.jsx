@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Search, UserRound, ShoppingBag, Home as HomeIcon, Gem, BriefcaseBusiness, Sparkles, Tag, Truck, ShieldCheck, CreditCard, Heart, Star, ChevronDown, ChevronLeft, ChevronRight, ArrowRight, MessageCircle } from "lucide-react";
-import { products, formatPrice, whatsappLink } from "../lib/products";
+import { products as initialProducts, formatPrice, whatsappLink } from "../lib/products";
+import { supabase } from "../lib/supabase";
 
 const categories = ["Todos", "Bolsas", "Pedraria", "Acessórios"];
 const collections = [
@@ -32,9 +33,29 @@ function HeroArtwork() {
 }
 
 export default function Home() {
+  const [products, setProducts] = useState(initialProducts);
   const [category, setCategory] = useState("Todos");
   const [query, setQuery] = useState("");
   const [slide, setSlide] = useState(0);
+
+  useEffect(() => {
+    if (!supabase) return;
+    let active = true;
+    supabase.from("products").select("id,name,description,price,image_url,is_active,is_featured,sort_order,categories(name)").eq("is_active", true).order("sort_order", { ascending: true }).then(({ data, error }) => {
+      if (!active || error || !data?.length) return;
+      setProducts(data.map((p) => ({
+        id: p.id,
+        name: p.name,
+        description: p.description || "",
+        price: p.price == null ? null : Number(p.price),
+        image: p.image_url || null,
+        category: p.categories?.name || "Bolsas",
+        tag: p.is_featured ? "Destaque" : "Feito à mão",
+        color: "pink"
+      })));
+    });
+    return () => { active = false; };
+  }, []);
   const visibleProducts = useMemo(() => products.filter(p =>
     (category === "Todos" || p.category === category) &&
     p.name.toLowerCase().includes(query.toLowerCase())
