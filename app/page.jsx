@@ -25,14 +25,23 @@ function BrandLogo() {
   </svg>;
 }
 
-function HeroArtwork() {
+const heroSlides = [
+  { image: "/images/porto-da-barra.jpg", kicker: "ARTE, COR E LEVEZA EM CADA DETALHE", title: <>Seu verão,<br/><em>seu estilo.</em></>, description: "Bolsas artesanais feitas para acompanhar você da praia à cidade.", credit: "Porto da Barra · Salvador, Bahia" },
+  { image: "/images/pink-poa.webp", kicker: "COLEÇÃO PINK POÁ", title: <>Delicadeza<br/><em>em cada ponto.</em></>, description: "Conjuntos artesanais com charme e cuidado em cada detalhe.", credit: "Coleção Pink Poá · Arte com Pedraria" },
+  { image: "/images/pink-poa-modelo.webp", kicker: "FEITO À MÃO PARA VOCÊ", title: <>Seu estilo,<br/><em>sua bolsa.</em></>, description: "Peças exclusivas para acompanhar seus melhores momentos.", credit: "Peças artesanais · JR" },
+  { image: "/images/necessaire-red.webp", kicker: "COR E PERSONALIDADE", title: <>Organize com<br/><em>beleza.</em></>, description: "Nécessaires práticas, coloridas e feitas com carinho.", credit: "Nécessaires · Arte com Pedraria" },
+  { image: "/images/necessaire-tropical.webp", kicker: "INSPIRAÇÃO TROPICAL", title: <>Leve a cor<br/><em>com você.</em></>, description: "Estampas alegres e peças artesanais para todos os dias.", credit: "Coleção Tropical · JR" }
+];
+
+function HeroArtwork({ slide }) {
+  const current = heroSlides[slide] || heroSlides[0];
   return <div className="hero-artwork">
-    <div className="hero-photo" aria-hidden="true" />
+    <div className="hero-photo" style={{ backgroundImage: 'url(' + current.image + ')' }} aria-hidden="true" />
     <div className="hero-shade" />
     <div className="hero-copy">
-      <span className="hero-kicker">ARTE, COR E LEVEZA EM CADA DETALHE</span>
-      <h1>Seu verão,<br/><em>seu estilo.</em></h1>
-      <p>Bolsas artesanais feitas para acompanhar você da praia à cidade.</p>
+      <span className="hero-kicker">{current.kicker}</span>
+      <h1>{current.title}</h1>
+      <p>{current.description}</p>
       <a className="hero-cta" href="#catalogo">Descubra a coleção <ArrowRight size={17}/></a>
     </div>
     <div className="hero-features">
@@ -40,7 +49,7 @@ function HeroArtwork() {
       <b><span>♡</span> PERSONALIZAÇÃO COM CARINHO</b>
       <b><span>☼</span> COR E ESTILO PARA SEU DIA</b>
     </div>
-    <span className="hero-credit">Porto da Barra · Salvador, Bahia</span>
+    <span className="hero-credit">{current.credit}</span>
   </div>;
 }
 
@@ -91,10 +100,10 @@ export default function Home() {
     </header>
 
     <section className="hero-slider" id="inicio">
-      <button className="slide-arrow left" onClick={()=>setSlide((slide+4)%5)} aria-label="Banner anterior"><ChevronLeft/></button>
-      <HeroArtwork/>
-      <button className="slide-arrow right" onClick={()=>setSlide((slide+1)%5)} aria-label="Próximo banner"><ChevronRight/></button>
-      <div className="slide-dots">{Array.from({length:5}).map((_,i)=><button key={i} className={slide===i?"dot active":"dot"} onClick={()=>setSlide(i)} aria-label={`Banner ${i+1}`}/>)}</div>
+      <button className="slide-arrow left" onClick={()=>setSlide((slide+heroSlides.length-1)%heroSlides.length)} aria-label="Banner anterior"><ChevronLeft/></button>
+      <HeroArtwork slide={slide}/>
+      <button className="slide-arrow right" onClick={()=>setSlide((slide+1)%heroSlides.length)} aria-label="Próximo banner"><ChevronRight/></button>
+      <div className="slide-dots">{heroSlides.map((item,i)=><button key={item.image} className={slide===i?"dot active":"dot"} onClick={()=>setSlide(i)} aria-label={`Banner ${i+1}`}/>)}</div>
     </section>
 
     <section className="trust-strip"><div><Truck/><span>Envio para todo o Brasil</span></div><div><ShieldCheck/><span>Compra segura</span></div><div><CreditCard/><span>Pagamento facilitado</span></div><div><Heart/><span>Produção artesanal</span></div><div><Star/><span>Qualidade e exclusividade</span></div></section>
