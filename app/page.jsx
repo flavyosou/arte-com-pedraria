@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search, UserRound, ShoppingBag, Home, Gem, BriefcaseBusiness, Sparkles, Tag, Truck, ShieldCheck, CreditCard, Heart, Star, ChevronDown, ChevronLeft, ChevronRight, ArrowRight, MessageCircle } from "lucide-react";
+import { Search, UserRound, ShoppingBag, Home as HomeIcon, Gem, BriefcaseBusiness, Sparkles, Tag, Truck, ShieldCheck, CreditCard, Heart, Star, ChevronDown, ChevronLeft, ChevronRight, ArrowRight, MessageCircle } from "lucide-react";
 import { products, formatPrice, whatsappLink } from "../lib/products";
 
 const categories = ["Todos", "Bolsas", "Pedraria", "Acessórios"];
@@ -38,7 +38,7 @@ export default function Home() {
         <div className="header-actions"><a href="#contato"><UserRound/><span>Minha Conta</span></a><a href="#catalogo"><ShoppingBag/><span>Catálogo</span></a></div>
       </div>
       <nav className="store-nav">
-        <a className="selected" href="#inicio"><Home/>Início</a>
+        <a className="selected" href="#inicio"><HomeIcon/>Início</a>
         <a href="#catalogo" onClick={()=>setCategory("Bolsas")}><ShoppingBag/>Bolsas <ChevronDown size={16}/></a>
         <a href="#catalogo" onClick={()=>setCategory("Pedraria")}><Gem/>Pedrarias</a>
         <a href="#colecoes" onClick={()=>setCategory("Acessórios")}><BriefcaseBusiness/>Nécessaires</a>
