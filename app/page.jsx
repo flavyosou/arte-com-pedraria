@@ -1,65 +1,80 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Instagram, Menu, Search, ShoppingBag, Sparkles, MessageCircle, ArrowRight } from "lucide-react";
+import { Search, UserRound, ShoppingBag, Home, Gem, BriefcaseBusiness, Sparkles, Tag, Truck, ShieldCheck, CreditCard, Heart, Star, ChevronDown, ChevronLeft, ChevronRight, ArrowRight, MessageCircle } from "lucide-react";
 import { products, formatPrice, whatsappLink } from "../lib/products";
 
 const categories = ["Todos", "Bolsas", "Pedraria", "Acessórios"];
+const collections = [
+  { title: "Coleção Pink Poá", subtitle: "Charme em cada detalhe", theme: "pink", icon: "✿", category: "Bolsas" },
+  { title: "Bolsas de Praia", subtitle: "Leve e essencial", theme: "green", icon: "☼", category: "Bolsas" },
+  { title: "Nécessaires", subtitle: "Organização com cor", theme: "magenta", icon: "✧", category: "Acessórios" },
+  { title: "Bolsas Exclusivas", subtitle: "Peças cheias de personalidade", theme: "gold", icon: "❋", category: "Bolsas" }
+];
 
-function ProductArt({ color }) {
-  return <div className={`product-art art-${color}`} aria-hidden="true">
-    <span className="art-sparkle">✦</span><span className="art-bag">▱</span><span className="art-dots">· · ·</span>
+function HeroArtwork() {
+  return <div className="hero-artwork">
+    <div className="hero-leaves">❧</div>
+    <div className="hero-product"><div className="bag-handle"/><div className="bag-body"><span>✦ ✧ ✦</span></div><div className="bag-pocket"/></div>
+    <div className="hero-copy"><span className="hero-kicker">FEITA PARA A SUA ROTINA</span><h1>Bolsas com<br/><em>personalidade</em></h1><p>Cor, praticidade e carinho em cada detalhe.</p><span className="hero-brush">Leve a sua arte com você! ♥</span></div>
+    <div className="hero-features"><b>✧ IDEAL PARA O DIA A DIA</b><b>◇ ACABAMENTO ESPECIAL</b><b>♡ FEITO COM CARINHO</b></div>
   </div>;
 }
 
 export default function Home() {
   const [category, setCategory] = useState("Todos");
   const [query, setQuery] = useState("");
-  const [menuOpen, setMenuOpen] = useState(false);
-  const visibleProducts = useMemo(() => products.filter((p) =>
+  const [slide, setSlide] = useState(0);
+  const visibleProducts = useMemo(() => products.filter(p =>
     (category === "Todos" || p.category === category) &&
     p.name.toLowerCase().includes(query.toLowerCase())
   ), [category, query]);
 
-  return <main>
-    <div className="topline">Feito à mão, com carinho e um toque de brilho ✨</div>
-    <header className="header">
-      <a className="brand" href="#"><span className="brand-mark">JR</span><span><strong>ARTE COM</strong><b>PEDRARIA</b><small>BOLSAS • ACESSÓRIOS • ARTESANATO</small></span></a>
-      <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Abrir menu"><Menu /></button>
-      <nav className={menuOpen ? "nav nav-open" : "nav"}>
-        <a href="#inicio" onClick={() => setMenuOpen(false)}>Início</a><a href="#catalogo" onClick={() => setMenuOpen(false)}>Catálogo</a><a href="#sobre" onClick={() => setMenuOpen(false)}>Nossa história</a>
-        <a className="nav-cta" href="https://wa.me/5571993307511" target="_blank" rel="noreferrer"><MessageCircle size={17}/> Fale conosco</a>
+  return <main className="storefront">
+    <header className="store-header">
+      <div className="header-main">
+        <a className="store-brand" href="#inicio"><span className="brand-seal"><small>ARTE COM PEDRARIA</small><strong>JR</strong><i>feito à mão</i></span><span className="brand-wordmark"><b>Arte com Pedraria</b><small>Bolsas • Pedrarias • Personalização</small></span></a>
+        <label className="store-search"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Buscar produtos..."/><Search size={25}/></label>
+        <div className="header-actions"><a href="#contato"><UserRound/><span>Minha Conta</span></a><a href="#catalogo"><ShoppingBag/><span>Catálogo</span></a></div>
+      </div>
+      <nav className="store-nav">
+        <a className="selected" href="#inicio"><Home/>Início</a>
+        <a href="#catalogo" onClick={()=>setCategory("Bolsas")}><ShoppingBag/>Bolsas <ChevronDown size={16}/></a>
+        <a href="#catalogo" onClick={()=>setCategory("Pedraria")}><Gem/>Pedrarias</a>
+        <a href="#colecoes" onClick={()=>setCategory("Acessórios")}><BriefcaseBusiness/>Nécessaires</a>
+        <a href="#colecoes"><Sparkles/>Personalizados</a>
+        <a href="#catalogo"><Tag/>Promoções</a>
       </nav>
     </header>
 
-    <section className="hero" id="inicio">
-      <div className="hero-copy"><span className="eyebrow"><Sparkles size={15}/> PEÇAS COM PERSONALIDADE</span>
-        <h1>Um toque de <em>arte</em><br/>para acompanhar<br/>você.</h1>
-        <p>Bolsas e acessórios artesanais, cheios de cor, cuidado e detalhes que fazem a diferença.</p>
-        <a className="primary-button" href="#catalogo">Conheça o catálogo <ArrowRight size={18}/></a>
-        <div className="hero-note"><span>✦</span> Cada detalhe feito com carinho</div>
-      </div>
-      <div className="hero-visual"><div className="hero-circle"></div><div className="hero-bag">▱<i>✦ ✧ ✦</i></div><div className="hero-sticker">FEITO<br/>À MÃO <span>♥</span></div><span className="leaf leaf-one">❧</span><span className="leaf leaf-two">❧</span></div>
+    <section className="hero-slider" id="inicio">
+      <button className="slide-arrow left" onClick={()=>setSlide((slide+4)%5)} aria-label="Banner anterior"><ChevronLeft/></button>
+      <HeroArtwork/>
+      <button className="slide-arrow right" onClick={()=>setSlide((slide+1)%5)} aria-label="Próximo banner"><ChevronRight/></button>
+      <div className="slide-dots">{Array.from({length:5}).map((_,i)=><button key={i} className={slide===i?"dot active":"dot"} onClick={()=>setSlide(i)} aria-label={`Banner ${i+1}`}/>)}</div>
     </section>
 
-    <section className="benefits"><div>✦ <span>Produção artesanal</span></div><div>♡ <span>Feito com carinho</span></div><div>✧ <span>Atendimento pelo WhatsApp</span></div></section>
+    <section className="trust-strip"><div><Truck/><span>Envio para todo o Brasil</span></div><div><ShieldCheck/><span>Compra segura</span></div><div><CreditCard/><span>Pagamento facilitado</span></div><div><Heart/><span>Produção artesanal</span></div><div><Star/><span>Qualidade e exclusividade</span></div></section>
 
-    <section className="catalog section" id="catalogo">
-      <div className="section-heading"><div><span className="eyebrow">ESCOLHA A SUA FAVORITA</span><h2>Nosso catálogo</h2><p>Encontre uma peça que combine com você.</p></div>
-        <label className="search"><Search size={18}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar produto..."/></label>
-      </div>
-      <div className="filters">{categories.map(c => <button key={c} className={category === c ? "filter active" : "filter"} onClick={() => setCategory(c)}>{c}</button>)}</div>
-      <div className="product-grid">{visibleProducts.map(p => <article className="product-card" key={p.id}>
-        <div className="product-image"><ProductArt color={p.color}/><span className="tag">{p.tag}</span></div>
-        <div className="product-info"><span className="product-category">{p.category}</span><h3>{p.name}</h3><p>{p.description}</p><div className="product-bottom"><strong>{formatPrice(p.price)}</strong><a href={whatsappLink(p)} target="_blank" rel="noreferrer" aria-label={`Comprar ${p.name}`}><ShoppingBag size={17}/> Comprar</a></div><a className="question-link" href={whatsappLink(p, "duvida")} target="_blank" rel="noreferrer">Tirar dúvidas</a></div>
+    <section className="collections-section" id="colecoes">
+      <div className="ornate-title"><span/><h2>Nossas Coleções</h2><span/></div>
+      <div className="collection-grid">{collections.map(c=><button className={`collection-card ${c.theme}`} key={c.title} onClick={()=>{setCategory(c.category);document.getElementById("catalogo")?.scrollIntoView({behavior:"smooth"});}}>
+        <span className="collection-art">{c.icon}</span><span className="collection-copy"><b>{c.title}</b><small>{c.subtitle}</small></span><span className="collection-arrow"><ArrowRight/></span>
+      </button>)}</div>
+    </section>
+
+    <section className="products-section" id="catalogo">
+      <div className="products-heading"><h2><ShoppingBag/> Destaques da Loja</h2><a href="#catalogo" onClick={()=>setCategory("Todos")}>Ver todos os produtos <ArrowRight size={16}/></a></div>
+      <div className="category-pills">{categories.map(c=><button key={c} className={category===c?"active":""} onClick={()=>setCategory(c)}>{c}</button>)}</div>
+      <div className="store-product-grid">{visibleProducts.map(p=><article className="store-product" key={p.id}>
+        <div className={`store-product-photo ${p.color}`}><span className="photo-placeholder">JR</span><span className="product-label">{p.tag}</span><button aria-label="Favoritar"><Heart/></button></div>
+        <div className="store-product-info"><small>{p.category}</small><h3>{p.name}</h3><p>{p.description}</p><div className="store-product-bottom"><strong>{formatPrice(p.price)}</strong><a href={whatsappLink(p)} target="_blank" rel="noreferrer">Comprar</a></div><a className="ask-product" href={whatsappLink(p,"duvida")} target="_blank" rel="noreferrer">Tirar dúvidas</a></div>
       </article>)}</div>
-      {visibleProducts.length === 0 && <p className="empty">Não encontramos produtos com essa busca.</p>}
-      <p className="demo-note">* Produtos, imagens e preços acima são demonstrativos e serão substituídos pelos itens reais da loja.</p>
+      {visibleProducts.length===0&&<p className="empty-products">Nenhum produto encontrado. Tente outra busca.</p>}
+      <p className="catalog-note">Os itens e valores exibidos são demonstrativos e serão substituídos pelo catálogo real da loja.</p>
     </section>
 
-    <section className="about section" id="sobre"><div className="about-art"><span>JR</span><i>✦</i></div><div><span className="eyebrow">UM POUCO SOBRE NÓS</span><h2>Arte em cada detalhe.</h2><p>A Arte com Pedraria nasceu do carinho pelo feito à mão e da vontade de criar peças especiais. Aqui, cada bolsa e acessório recebe atenção aos detalhes para levar beleza e personalidade ao seu dia.</p><a href="https://www.instagram.com/artecompedraria/" target="_blank" rel="noreferrer"><Instagram size={18}/> Acompanhe no Instagram</a></div></section>
-
-    <footer><a className="footer-brand" href="#">JR • ARTE COM PEDRARIA</a><p>Peças artesanais feitas com carinho.</p><a href="https://wa.me/5571993307511" target="_blank" rel="noreferrer">Fale com a gente pelo WhatsApp</a><small>© {new Date().getFullYear()} Arte com Pedraria. Todos os direitos reservados.</small></footer>
-    <a className="whatsapp-float" href="https://wa.me/5571993307511" target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle/></a>
+    <footer className="store-footer" id="contato"><div className="footer-logo">JR · Arte com Pedraria</div><p>Bolsas, pedrarias e personalização feitas com carinho.</p><a href="https://www.instagram.com/artecompedraria/" target="_blank" rel="noreferrer">Instagram</a><small>© {new Date().getFullYear()} Arte com Pedraria</small></footer>
+    <a className="store-whatsapp" href="https://wa.me/5571993307511?text=Ol%C3%A1!%20Gostaria%20de%20conhecer%20os%20produtos." target="_blank" rel="noreferrer"><MessageCircle/><span>Comprar ou<br/>Tirar Dúvidas<small>(71) 99330-7511</small></span></a>
   </main>;
 }
