@@ -26,7 +26,7 @@ function BrandLogo() {
 }
 
 const heroSlides = [
-  { image: "/images/porto-da-barra.jpg", kicker: "ARTE, COR E LEVEZA EM CADA DETALHE", title: <>Seu verão,<br/><em>seu estilo.</em></>, description: "Bolsas artesanais feitas para acompanhar você da praia à cidade.", credit: "Porto da Barra · Salvador, Bahia" },
+  { image: "https://commons.wikimedia.org/wiki/Special:FilePath/Porto%20da%20Barra.jpg?width=2400", kicker: "ARTE, COR E LEVEZA EM CADA DETALHE", title: <>Seu verão,<br/><em>seu estilo.</em></>, description: "Bolsas artesanais feitas para acompanhar você da praia à cidade.", credit: "Porto da Barra · Salvador, Bahia" },
   { image: "/images/pink-poa.webp", kicker: "COLEÇÃO PINK POÁ", title: <>Delicadeza<br/><em>em cada ponto.</em></>, description: "Conjuntos artesanais com charme e cuidado em cada detalhe.", credit: "Coleção Pink Poá · Arte com Pedraria" },
   { image: "/images/pink-poa-modelo.webp", kicker: "FEITO À MÃO PARA VOCÊ", title: <>Seu estilo,<br/><em>sua bolsa.</em></>, description: "Peças exclusivas para acompanhar seus melhores momentos.", credit: "Peças artesanais · JR" },
   { image: "/images/necessaire-red.webp", kicker: "COR E PERSONALIDADE", title: <>Organize com<br/><em>beleza.</em></>, description: "Nécessaires práticas, coloridas e feitas com carinho.", credit: "Nécessaires · Arte com Pedraria" },
