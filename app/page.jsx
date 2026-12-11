@@ -5,7 +5,7 @@ import { Search, UserRound, ShoppingBag, Home as HomeIcon, Gem, BriefcaseBusines
 import { products as initialProducts, formatPrice, whatsappLink } from "../lib/products";
 import { supabase } from "../lib/supabase";
 
-const categories = ["Todos", "Bolsas", "Pedraria", "Acessórios"];
+const categories = ["Todos", "Bolsas", "Pedrarias", "Acessórios"];
 const collections = [
   { title: "Coleção Pink Poá", subtitle: "Charme em cada detalhe", theme: "pink", icon: "✿", category: "Bolsas" },
   { title: "Bolsas de Praia", subtitle: "Leve e essencial", theme: "green", icon: "☼", category: "Bolsas" },
@@ -95,7 +95,7 @@ export default function Home() {
   const visibleProducts = useMemo(() => products.filter(p =>
     (category === "Todos" || p.category === category) &&
     p.name.toLowerCase().includes(query.toLowerCase())
-  ), [category, query]);
+  ), [products, category, query]);
 
   return <main className="storefront">
     <header className="store-header">
@@ -107,7 +107,7 @@ export default function Home() {
       <nav className="store-nav">
         <a className="selected" href="#inicio"><HomeIcon/>Início</a>
         <a href="#catalogo" onClick={()=>setCategory("Bolsas")}><ShoppingBag/>Bolsas <ChevronDown size={16}/></a>
-        <a href="#catalogo" onClick={()=>setCategory("Pedraria")}><Gem/>Pedrarias</a>
+        <a href="#catalogo" onClick={()=>setCategory("Pedrarias")}><Gem/>Pedrarias</a>
         <a href="#colecoes" onClick={()=>setCategory("Acessórios")}><BriefcaseBusiness/>Nécessaires</a>
         <a href="#colecoes"><Sparkles/>Personalizados</a>
         <a href="#catalogo"><Tag/>Promoções</a>
